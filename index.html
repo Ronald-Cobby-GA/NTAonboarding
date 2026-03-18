@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%236366f1'/><text x='16' y='22' text-anchor='middle' font-family='system-ui' font-weight='700' font-size='18' fill='white'>Q</text></svg>">
+<title>Affirm Checkout — NTA Onboarding Coachmark Mockup</title>
+<style>
+  :root {
+    --affirm-blue: #4A4AF4;
+    --affirm-blue-light: #6C6CF6;
+    --affirm-blue-muted: rgba(74, 74, 244, 0.08);
+    --affirm-blue-glow: rgba(74, 74, 244, 0.18);
+    --affirm-black: #0B0B0F;
+    --affirm-dark: #1E1E24;
+    --affirm-gray-900: #2C2C34;
+    --affirm-gray-700: #5A5A6E;
+    --affirm-gray-500: #8E8E9A;
+    --affirm-gray-300: #C4C4CC;
+    --affirm-gray-100: #F0F0F4;
+    --affirm-white: #FFFFFF;
+    --affirm-green: #00A86B;
+    --affirm-green-light: rgba(0, 168, 107, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-elevated: 0 8px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-coachmark: 0 12px 40px rgba(74, 74, 244, 0.20), 0 4px 12px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    background: #E8E8EC;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ─── Mockup Label ─── */
+  .mockup-banner {
+    background: var(--affirm-blue);
+    color: white;
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .mockup-banner span { opacity: 0.7; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* ─── Phone Frame ─── */
+  .phone-frame {
+    width: 400px;
+    max-width: 100%;
+    background: var(--affirm-white);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── Checkout Header ─── */
+  .checkout-header {
+    background: var(--affirm-white);
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--affirm-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .checkout-header .back-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--affirm-gray-100);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--affirm-dark);
+    font-size: 16px;
+    transition: background 0.15s;
+  }
+  .checkout-header .back-btn:hover { background: var(--affirm-gray-300); }
+
+  .affirm-wordmark {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--affirm-black);
+  }
+
+  .checkout-header .secure-badge {
+    font-size: 11px;
+    color: var(--affirm-gray-500);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .secure-badge svg { width: 14px; height: 14px; }
+
+  /* ─── Merchant Context ─── */
+  .merchant-bar {
+    padding: 14px 24px;
+    background: var(--affirm-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--affirm-gray-700);
+  }
+  .merchant-bar .merchant-name { font-weight: 600; color: var(--affirm-dark); }
+  .merchant-bar .order-total { font-weight: 700; color: var(--affirm-black); font-size: 15px; }
+
+  /* ─── Checkout Body ─── */
+  .checkout-body {
+    padding: 20px 24px 80px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--affirm-gray-500);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* ─── Plan Cards ─── */
+  .plan-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+  .plan-card {
+    border: 2px solid var(--affirm-gray-100);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    background: var(--affirm-white);
+  }
+  .plan-card:hover { border-color: var(--affirm-gray-300); }
+  .plan-card.selected {
+    border-color: var(--affirm-blue);
+    background: var(--affirm-blue-muted);
+  }
+  .plan-card.selected .plan-radio { background: var(--affirm-blue); border-color: var(--affirm-blue); }
+  .plan-card.selected .plan-radio::after { content: ''; display: block; width: 6px; height: 6px; background: white; border-radius: 50%; }
+
+  .plan-card-top { display: flex; align-items: center; gap: 12px; }
+  .plan-radio {
+    width: 20px; height: 20px; min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--affirm-gray-300);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .plan-info { flex: 1; }
+  .plan-title { font-size: 15px; font-weight: 600; color: var(--affirm-black); }
+  .plan-detail { font-size: 13px; color: var(--affirm-gray-700); margin-top: 2px; }
+  .plan-amount { font-size: 17px; font-weight: 700; color: var(--affirm-black); text-align: right; white-space: nowrap; }
+  .plan-amount-sub { font-size: 11px; color: var(--affirm-gray-500); font-weight: 400; }
+  .plan-badge {
+    position: absolute;
+    top: -1px; right: 16px;
+    background: var(--affirm-blue);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 0 0 6px 6px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ─── Schedule ─── */
+  .schedule-section { margin-bottom: 22px; }
+  .schedule-list { display: flex; flex-direction: column; gap: 0; }
+  .schedule-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--affirm-gray-100);
+    font-size: 13px;
+  }
+  .schedule-row:last-child { border-bottom: none; }
+  .schedule-date { color: var(--affirm-gray-700); }
+  .schedule-amount { font-weight: 600; color: var(--affirm-black); }
+  .schedule-row.first .schedule-date { font-weight: 600; color: var(--affirm-black); }
+  .schedule-row.first .schedule-amount::after {
+    content: ' today';
+    font-weight: 400;
+    color: var(--affirm-gray-500);
+    font-size: 11px;
+  }
+
+  /* ─── Autopay ─── */
+  .autopay-section {
+    background: var(--affirm-gray-100);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .autopay-left { display: flex; flex-direction: column; gap: 2px; }
+  .autopay-title { font-size: 14px; font-weight: 600; color: var(--affirm-black); }
+  .autopay-subtitle { font-size: 12px; color: var(--affirm-gray-500); }
+
+  .toggle-track {
+    width: 46px; height: 26px;
+    background: var(--affirm-gray-300);
+    border-radius: 13px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-track.on { background: var(--affirm-blue); }
+  .toggle-thumb {
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; left: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .toggle-track.on .toggle-thumb { transform: translateX(20px); }
+
+  /* ─── CTA ─── */
+  .cta-button {
+    width: 100%;
+    padding: 16px;
+    background: var(--affirm-blue);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: -0.2px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .cta-button:hover { background: var(--affirm-blue-light); }
+  .cta-button:active { transform: scale(0.99); }
+
+  .legal-text {
+    font-size: 10px;
+    color: var(--affirm-gray-500);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ─── Overlay & Backdrop ─── */
+  .coachmark-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 11, 15, 0.55);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    border-radius: 28px;
+  }
+  .coachmark-backdrop.active { opacity: 1; pointer-events: auto; }
+
+  /* ─── Highlight Cutout ─── */
+  .highlight-ring {
+    position: absolute;
+    z-index: 11;
+    border: 2px solid var(--affirm-blue);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 4000px rgba(11, 11, 15, 0.55), 0 0 0 4px var(--affirm-blue-glow);
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .highlight-ring.active { opacity: 1; }
+
+  /* ─── Coachmark Tooltip ─── */
+  .coachmark {
+    position: absolute;
+    z-index: 12;
+    width: 310px;
+    background: var(--affirm-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-coachmark);
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .coachmark.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  .coachmark-arrow {
+    position: absolute;
+    width: 14px; height: 14px;
+    background: var(--affirm-white);
+    transform: rotate(45deg);
+    top: -7px;
+    left: 30px;
+    box-shadow: -2px -2px 4px rgba(74, 74, 244, 0.08);
+  }
+  .coachmark.arrow-bottom .coachmark-arrow {
+    top: auto; bottom: -7px;
+    box-shadow: 2px 2px 4px rgba(74, 74, 244, 0.08);
+  }
+
+  .coachmark-step {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .coachmark-step-badge {
+    background: var(--affirm-blue);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+  .coachmark-step-dots { display: flex; gap: 5px; }
+  .coachmark-step-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--affirm-gray-300);
+    transition: background 0.2s;
+  }
+  .coachmark-step-dot.active { background: var(--affirm-blue); }
+
+  .coachmark-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--affirm-black);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .coachmark-body {
+    font-size: 13px;
+    color: var(--affirm-gray-700);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .coachmark-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .coachmark-skip {
+    font-size: 12px;
+    color: var(--affirm-gray-500);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    transition: color 0.15s;
+  }
+  .coachmark-skip:hover { color: var(--affirm-gray-700); }
+  .coachmark-next {
+    background: var(--affirm-blue);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .coachmark-next:hover { background: var(--affirm-blue-light); }
+
+  /* ─── Opt-in Banner ─── */
+  .optin-banner {
+    background: var(--affirm-blue-muted);
+    border: 1px solid rgba(74, 74, 244, 0.15);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 5;
+  }
+  .optin-banner:hover { background: rgba(74, 74, 244, 0.12); border-color: rgba(74, 74, 244, 0.25); }
+  .optin-banner.hidden { display: none; }
+
+  .optin-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: var(--affirm-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+  .optin-text { flex: 1; }
+  .optin-title { font-size: 13px; font-weight: 600; color: var(--affirm-black); }
+  .optin-subtitle { font-size: 11px; color: var(--affirm-gray-700); margin-top: 1px; }
+  .optin-cta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--affirm-blue);
+    white-space: nowrap;
+  }
+
+  /* ─── Restart / Demo Controls ─── */
+  .demo-controls {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    justify-content: center;
+  }
+  .demo-btn {
+    background: var(--affirm-white);
+    border: 1px solid var(--affirm-gray-300);
+    border-radius: var(--radius-sm);
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--affirm-gray-700);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .demo-btn:hover { background: var(--affirm-gray-100); color: var(--affirm-dark); }
+  .demo-btn.primary { background: var(--affirm-blue); color: white; border-color: var(--affirm-blue); }
+  .demo-btn.primary:hover { background: var(--affirm-blue-light); }
+
+  /* ─── Annotations (outside phone) ─── */
+  .annotations {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--affirm-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+  .annotations h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--affirm-dark);
+    margin-bottom: 10px;
+  }
+  .annotation-item {
+    display: flex; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--affirm-gray-100);
+    font-size: 12px;
+    color: var(--affirm-gray-700);
+    line-height: 1.5;
+  }
+  .annotation-item:last-child { border-bottom: none; }
+  .annotation-num {
+    width: 22px; height: 22px; min-width: 22px;
+    background: var(--affirm-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .annotation-item strong { color: var(--affirm-dark); }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  Concept Mockup — NTA Onboarding Coachmarks <br>
+  <span>Consumer Analytics &middot; Click the opt-in banner to start the tutorial</span>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHONE FRAME -->
+<!-- ═══════════════════════════════════════ -->
+<div class="phone-frame" id="phone">
+
+  <!-- Header -->
+  <div class="checkout-header">
+    <button class="back-btn">&#8249;</button>
+    <div class="affirm-wordmark">affirm</div>
+    <div class="secure-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Secure
+    </div>
+  </div>
+
+  <!-- Merchant Bar -->
+  <div class="merchant-bar">
+    <div><span class="merchant-name">Nike.com</span> &middot; Order #29174</div>
+    <div class="order-total">$284.00</div>
+  </div>
+
+  <!-- Body -->
+  <div class="checkout-body" id="checkoutBody">
+
+    <!-- Opt-in Banner (user-triggered) -->
+    <div class="optin-banner" id="optinBanner" onclick="startTour()">
+      <div class="optin-icon">?</div>
+      <div class="optin-text">
+        <div class="optin-title">First time with Affirm?</div>
+        <div class="optin-subtitle">Quick 3-step overview of your options</div>
+      </div>
+      <div class="optin-cta">Show me &rarr;</div>
+    </div>
+
+    <!-- Plan Selection -->
+    <div class="section-label">Choose your plan</div>
+    <div class="plan-cards" id="planCards">
+      <div class="plan-card" onclick="selectPlan(this)">
+        <div class="plan-card-top">
+          <div class="plan-radio"></div>
+          <div class="plan-info">
+            <div class="plan-title">Pay in 4</div>
+            <div class="plan-detail">Every 2 weeks &middot; 0% APR</div>
+          </div>
+          <div class="plan-amount">$71.00<br><span class="plan-amount-sub">/payment</span></div>
+        </div>
+      </div>
+      <div class="plan-card selected" onclick="selectPlan(this)">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-card-top">
+          <div class="plan-radio"><div></div></div>
+          <div class="plan-info">
+            <div class="plan-title">6 monthly payments</div>
+            <div class="plan-detail">15% APR</div>
+          </div>
+          <div class="plan-amount">$49.31<br><span class="plan-amount-sub">/mo</span></div>
+        </div>
+      </div>
+      <div class="plan-card" onclick="selectPlan(this)">
+        <div class="plan-card-top">
+          <div class="plan-radio"></div>
+          <div class="plan-info">
+            <div class="plan-title">12 monthly payments</div>
+            <div class="plan-detail">15% APR</div>
+          </div>
+          <div class="plan-amount">$25.62<br><span class="plan-amount-sub">/mo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Schedule -->
+    <div class="schedule-section" id="scheduleSection">
+      <div class="section-label">Payment schedule</div>
+      <div class="schedule-list">
+        <div class="schedule-row first">
+          <span class="schedule-date">Mar 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-date">Apr 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-date">May 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-date">Jun 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-date">Jul 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-date">Aug 17, 2026</span>
+          <span class="schedule-amount">$49.31</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Autopay -->
+    <div class="autopay-section" id="autopaySection">
+      <div class="autopay-left">
+        <div class="autopay-title">Autopay</div>
+        <div class="autopay-subtitle">Never miss a payment</div>
+      </div>
+      <div class="toggle-track" id="autopayToggle" onclick="toggleAutopay()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <button class="cta-button">Confirm with Affirm</button>
+    <div class="legal-text">
+      By confirming, you agree to Affirm's Terms of Service and authorize
+      payments according to the schedule above.
+    </div>
+  </div>
+
+  <!-- Coachmark System (positioned absolutely within phone) -->
+  <div class="highlight-ring" id="highlightRing"></div>
+
+  <div class="coachmark" id="coachmark">
+    <div class="coachmark-arrow"></div>
+    <div class="coachmark-step">
+      <span class="coachmark-step-badge" id="stepBadge">Step 1 of 3</span>
+      <div class="coachmark-step-dots">
+        <div class="coachmark-step-dot active" id="dot1"></div>
+        <div class="coachmark-step-dot" id="dot2"></div>
+        <div class="coachmark-step-dot" id="dot3"></div>
+      </div>
+    </div>
+    <div class="coachmark-title" id="coachmarkTitle"></div>
+    <div class="coachmark-body" id="coachmarkBody"></div>
+    <div class="coachmark-actions">
+      <button class="coachmark-skip" onclick="endTour()">Skip tour</button>
+      <button class="coachmark-next" id="nextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Controls -->
+<div class="demo-controls">
+  <button class="demo-btn primary" onclick="resetTour()">Reset Demo</button>
+</div>
+
+<!-- Annotations -->
+<div class="annotations">
+  <h3>Design Rationale</h3>
+  <div class="annotation-item">
+    <div class="annotation-num">1</div>
+    <div><strong>User-triggered start.</strong> The opt-in banner lets users choose to engage. Research shows 2-3x higher completion vs. auto-triggered tours.</div>
+  </div>
+  <div class="annotation-item">
+    <div class="annotation-num">2</div>
+    <div><strong>3 steps only.</strong> Targeting ~72% completion (industry benchmark for 3-step tours). Each coachmark anchors to a real UI element.</div>
+  </div>
+  <div class="annotation-item">
+    <div class="annotation-num">3</div>
+    <div><strong>Progress dots.</strong> "Step X of 3" with visual dots. +12% completion lift from progress indicators (Chameleon data).</div>
+  </div>
+  <div class="annotation-item">
+    <div class="annotation-num">4</div>
+    <div><strong>Contextual, not disruptive.</strong> Coachmarks anchor to the element they explain. The highlighted cutout keeps the user oriented in the real checkout.</div>
+  </div>
+  <div class="annotation-item">
+    <div class="annotation-num">5</div>
+    <div><strong>Skip always visible.</strong> Respects user autonomy — no forced tours. Reduces frustration and negative sentiment.</div>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    target: 'planCards',
+    title: 'Your personalized plans',
+    body: 'These options are tailored to you. Shorter plans mean fewer payments with less interest. Longer plans give you smaller monthly amounts. Pick what fits your budget.',
+    arrowSide: 'top',
+    coachmarkPosition: 'below'
+  },
+  {
+    target: 'scheduleSection',
+    title: 'Your payment schedule',
+    body: 'Every payment date and amount is shown upfront — no surprises. Your first payment is due today, and the rest follow on the same date each month.',
+    arrowSide: 'top',
+    coachmarkPosition: 'below'
+  },
+  {
+    target: 'autopaySection',
+    title: 'Set it and forget it',
+    body: 'Turn on autopay so you never miss a payment. Most Affirm users choose this — it keeps things simple and protects your payment history.',
+    arrowSide: 'bottom',
+    coachmarkPosition: 'above'
+  }
+];
+
+let currentStep = -1;
+let tourActive = false;
+
+function startTour() {
+  document.getElementById('optinBanner').classList.add('hidden');
+  tourActive = true;
+  currentStep = 0;
+  showStep(0);
+}
+
+function showStep(index) {
+  const step = steps[index];
+  const target = document.getElementById(step.target);
+  const phone = document.getElementById('phone');
+  const ring = document.getElementById('highlightRing');
+  const cm = document.getElementById('coachmark');
+
+  const phoneRect = phone.getBoundingClientRect();
+  const targetRect = target.getBoundingClientRect();
+
+  const relTop = targetRect.top - phoneRect.top;
+  const relLeft = targetRect.left - phoneRect.left;
+
+  ring.style.top = (relTop - 4) + 'px';
+  ring.style.left = (relLeft - 4) + 'px';
+  ring.style.width = (targetRect.width + 8) + 'px';
+  ring.style.height = (targetRect.height + 8) + 'px';
+  ring.classList.add('active');
+
+  if (step.coachmarkPosition === 'below') {
+    cm.style.top = (relTop + targetRect.height + 14) + 'px';
+    cm.style.bottom = 'auto';
+    cm.classList.remove('arrow-bottom');
+  } else {
+    cm.classList.add('arrow-bottom');
+    cm.style.top = '0px';
+    cm.style.bottom = 'auto';
+    cm.classList.add('active');
+    const cmHeight = cm.getBoundingClientRect().height;
+    cm.classList.remove('active');
+    cm.style.top = (relTop - cmHeight - 14) + 'px';
+  }
+  cm.style.left = '24px';
+
+  document.getElementById('stepBadge').textContent = `Step ${index + 1} of 3`;
+  document.getElementById('coachmarkTitle').textContent = step.title;
+  document.getElementById('coachmarkBody').textContent = step.body;
+
+  document.getElementById('dot1').classList.toggle('active', index >= 0);
+  document.getElementById('dot2').classList.toggle('active', index >= 1);
+  document.getElementById('dot3').classList.toggle('active', index >= 2);
+
+  document.getElementById('nextBtn').textContent = index === 2 ? 'Got it!' : 'Next';
+
+  cm.classList.add('active');
+}
+
+function nextStep() {
+  if (currentStep < steps.length - 1) {
+    currentStep++;
+    document.getElementById('coachmark').classList.remove('active');
+    document.getElementById('highlightRing').classList.remove('active');
+    setTimeout(() => showStep(currentStep), 200);
+  } else {
+    endTour();
+  }
+}
+
+function endTour() {
+  tourActive = false;
+  currentStep = -1;
+  document.getElementById('coachmark').classList.remove('active');
+  document.getElementById('highlightRing').classList.remove('active');
+}
+
+function resetTour() {
+  endTour();
+  document.getElementById('optinBanner').classList.remove('hidden');
+}
+
+function selectPlan(card) {
+  document.querySelectorAll('.plan-card').forEach(c => {
+    c.classList.remove('selected');
+    const radio = c.querySelector('.plan-radio');
+    radio.innerHTML = '';
+  });
+  card.classList.add('selected');
+  card.querySelector('.plan-radio').innerHTML = '<div></div>';
+}
+
+function toggleAutopay() {
+  document.getElementById('autopayToggle').classList.toggle('on');
+}
+</script>
+
+</body>
+</html>
